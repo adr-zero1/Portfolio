@@ -1,0 +1,79 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--nav-height);
+}
+
+.nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.nav .nav-home {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.nav-home span {
+  color: var(--accent);
+}
+
+.nav ul {
+  display: flex;
+  list-style: none;
+}
+
+.nav li a {
+  display: block;
+  padding: 0.75rem;
+}
+
+.nav li:last-child a {
+  padding-right: 0;
+}
+
+@media (max-width: 560px) {
+  .nav-home span {
+    display: none;
+  }
+
+  .nav {
+    font-size: 0.8125rem;
+  }
+
+  .nav li a {
+    padding-inline: 0.4rem;
+  }
+}
+
+/* The four links need the full width on the smallest phones. */
+@media (max-width: 380px) {
+  .nav .nav-home {
+    display: none;
+  }
+
+  .nav ul {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .nav li a {
+    padding-inline: 0;
+  }
+}
