@@ -1,0 +1,30 @@
+.skills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.skills dt {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.skills dd {
+  font-family: var(--font-mono);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text-strong);
+}
+
+@media (max-width: 720px) {
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills dd {
+    font-size: 1.125rem;
+  }
+}

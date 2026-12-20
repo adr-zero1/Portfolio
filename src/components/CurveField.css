@@ -1,0 +1,57 @@
+.curve {
+  min-width: 0;
+}
+
+.curve svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.curve-point {
+  fill: var(--accent);
+  opacity: 0.45;
+}
+
+.curve-hop {
+  stroke: var(--accent);
+  stroke-width: 0.5;
+}
+
+.curve-current {
+  fill: var(--text-strong);
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.curve figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.curve-step {
+  min-width: 11.5em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.curve button {
+  margin-left: auto;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.curve button:hover {
+  border-color: var(--accent);
+}

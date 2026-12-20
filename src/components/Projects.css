@@ -1,0 +1,54 @@
+.projects {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.project h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+  overflow-wrap: anywhere;
+}
+
+.project p {
+  max-width: 60ch;
+  margin-bottom: 1.25rem;
+}
+
+.project-topics {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.project-topics h4 {
+  margin-bottom: 0.6rem;
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.project-topics ul {
+  list-style: none;
+}
+
+.project-topics li {
+  padding-block: 0.3rem;
+  color: var(--text-strong);
+}
+
+@media (max-width: 720px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+}
