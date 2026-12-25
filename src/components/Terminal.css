@@ -1,0 +1,154 @@
+.terminal {
+  overflow: clip;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #08090d;
+  box-shadow: 0 30px 80px -40px #4a5fff66;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  transition: border-color 0.25s;
+}
+
+.terminal:focus-within {
+  border-color: #5a6ec4;
+}
+
+.terminal-title {
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.terminal-body {
+  height: 25rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+  cursor: text;
+}
+
+.terminal-entry {
+  margin-bottom: 1rem;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.terminal-output {
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.terminal-output.has-term {
+  display: grid;
+  grid-template-columns: 11ch minmax(0, 1fr);
+}
+
+.has-term span {
+  color: var(--blue);
+}
+
+.terminal-prompt {
+  color: var(--violet);
+  white-space: nowrap;
+}
+
+.terminal form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.terminal-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.terminal-ghost {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #6f7585;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.terminal-ghost span {
+  visibility: hidden;
+}
+
+.terminal input {
+  position: relative;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text-strong);
+  caret-color: var(--blue);
+}
+
+.terminal input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.terminal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.terminal-chips button {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.terminal-chips button:hover {
+  border-color: var(--blue);
+  color: var(--text-strong);
+}
+
+@media (max-width: 820px) {
+  .terminal-body {
+    height: 22rem;
+    font-size: 0.875rem;
+  }
+
+  .terminal form,
+  .terminal input,
+  .terminal-ghost {
+    font-size: 1rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .terminal-chips button {
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-output {
+    animation: terminal-type 0.5s steps(36) both;
+  }
+
+  @keyframes terminal-type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

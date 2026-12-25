@@ -1,8 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-// GitHub Pages cannot send custom headers, so the policy ships as a meta tag.
-// frame-ancestors is left out because browsers ignore it in a meta tag.
 const policy = [
   "default-src 'none'",
   "script-src 'self'",
@@ -13,7 +11,6 @@ const policy = [
   "form-action 'none'",
 ].join('; ');
 
-// Build only: the dev server needs inline scripts for hot reload.
 const contentSecurityPolicy = {
   name: 'content-security-policy',
   apply: 'build',
@@ -29,6 +26,5 @@ const contentSecurityPolicy = {
 export default defineConfig({
   base: '/Portfolio/',
   plugins: [react(), contentSecurityPolicy],
-  // Inlined data: fonts would be blocked by the policy above.
-  build: { assetsInlineLimit: 0 },
+  build: { assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 700 },
 });

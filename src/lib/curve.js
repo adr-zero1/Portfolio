@@ -1,5 +1,3 @@
-// Points of y² = x³ + 7 over F_p: the secp256k1 equation on a tiny field.
-// Illustration only, not for real cryptography.
 export const P = 163;
 const B = 7;
 
@@ -15,7 +13,6 @@ const inverse = (n) => {
   return result;
 };
 
-// `null` is the point at infinity.
 export const add = (a, b) => {
   if (!a) return b;
   if (!b) return a;
@@ -35,14 +32,12 @@ for (let x = 0; x < P; x += 1) {
   }
 }
 
-// [G, 2G, 3G, ...] up to the last multiple before infinity.
 const multiplesOf = (g) => {
   const walk = [];
   for (let q = g; q; q = add(q, g)) walk.push(q);
   return walk;
 };
 
-// Use the generator that visits the most points.
 export const multiples = points
   .map(multiplesOf)
   .reduce((best, walk) => (walk.length > best.length ? walk : best), []);

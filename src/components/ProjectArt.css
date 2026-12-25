@@ -1,0 +1,123 @@
+.art {
+  height: 15rem;
+  margin-bottom: 1.75rem;
+  border-radius: var(--radius-small);
+  background: #0d0f15;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  transition: transform 0.45s var(--ease);
+}
+
+.art-chain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  padding: 1rem;
+}
+
+.art-block {
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  gap: 0.5rem;
+  max-width: 8rem;
+  padding: 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.art-block + .art-block::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: clamp(1.25rem, 3vw, 2.25rem);
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--violet));
+}
+
+.art-tx {
+  padding: 0.35rem 0.25rem;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.art-tx.is-ecdsa {
+  background: #26397d;
+  color: #d3deff;
+}
+
+.art-tx.is-eddsa {
+  background: #44317c;
+  color: #e4daff;
+}
+
+.art-power {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1rem;
+}
+
+.art-power p {
+  color: var(--text-strong);
+  font-size: 1.25rem;
+}
+
+.art-power sup {
+  font-size: 0.65em;
+}
+
+.art-power strong {
+  color: var(--violet);
+}
+
+.art-power ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.art-power li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem 0.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.art-power li b {
+  font-size: 1.25rem;
+}
+
+.art-power .is-one {
+  border-color: #4a3a80;
+  background: #1c1830;
+  color: var(--text);
+}
+
+.art-power .is-one b {
+  color: var(--violet);
+}
+
+@media (max-width: 420px) {
+  .art-tx {
+    font-size: 0.6875rem;
+  }
+
+  .art-power ol {
+    gap: 0.3rem;
+  }
+
+  .art-power li {
+    font-size: 0.6875rem;
+  }
+}

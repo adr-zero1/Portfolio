@@ -1,0 +1,96 @@
+{
+  "2048-forge": {
+    "updated": "2026-12-21",
+    "languages": [
+      {
+        "name": "C",
+        "share": 85
+      },
+      {
+        "name": "Python",
+        "share": 15
+      }
+    ]
+  },
+  "blockchain-ecdsa-eddsa": {
+    "updated": "2026-12-19",
+    "languages": [
+      {
+        "name": "Python",
+        "share": 100
+      }
+    ]
+  },
+  "modular-arithmetic-crypto": {
+    "updated": "2026-11-29",
+    "languages": [
+      {
+        "name": "Python",
+        "share": 100
+      }
+    ]
+  },
+  "Portfolio": {
+    "updated": "2026-12-20",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "share": 64
+      },
+      {
+        "name": "CSS",
+        "share": 33
+      },
+      {
+        "name": "HTML",
+        "share": 4
+      }
+    ]
+  },
+  "roque-chess": {
+    "updated": "2026-12-21",
+    "languages": [
+      {
+        "name": "C++",
+        "share": 95
+      },
+      {
+        "name": "CMake",
+        "share": 2
+      },
+      {
+        "name": "Python",
+        "share": 1
+      },
+      {
+        "name": "Objective-C++",
+        "share": 1
+      },
+      {
+        "name": "Swift",
+        "share": 1
+      }
+    ]
+  },
+  "terminal-setup": {
+    "updated": "2026-12-23",
+    "languages": [
+      {
+        "name": "Swift",
+        "share": 48
+      },
+      {
+        "name": "Shell",
+        "share": 47
+      },
+      {
+        "name": "Python",
+        "share": 4
+      },
+      {
+        "name": "C",
+        "share": 1
+      }
+    ]
+  }
+}

@@ -1,20 +1,29 @@
 import { skills } from '../data/skills';
+import Icon from './Icon';
+import Section from './Section';
 import './Skills.css';
 
 const Skills = () => (
-  <section id="skills">
-    <h2 className="section-title">Tech stack &amp; skills</h2>
-    <dl className="skills">
-      {skills.map(({ group, items }) => (
-        <div key={group}>
-          <dt>{group}</dt>
-          {items.map((item) => (
-            <dd key={item}>{item}</dd>
-          ))}
+  <Section id="skills" title="What I work with">
+    <div className="skills">
+      {skills.map(({ id, group, items }) => (
+        <div key={id} className="skill-group reveal">
+          <h3>
+            <Icon name={id} />
+            {group}
+          </h3>
+          <dl>
+            {items.map(({ name, note }) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{note}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       ))}
-    </dl>
-  </section>
+    </div>
+  </Section>
 );
 
 export default Skills;

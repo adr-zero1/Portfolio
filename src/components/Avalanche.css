@@ -1,0 +1,74 @@
+.avalanche {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.avalanche label {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--text-strong);
+}
+
+.avalanche input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  caret-color: var(--violet);
+}
+
+.avalanche-grid {
+  display: grid;
+  grid-template-columns: repeat(32, minmax(0, 1fr));
+  gap: 3px;
+  margin-block: 1.25rem 1rem;
+}
+
+.avalanche-grid span {
+  border-radius: 2px;
+  background: #232733;
+  aspect-ratio: 1;
+  transition: background-color 0.35s;
+}
+
+.avalanche-grid .is-one {
+  background: #3d5fd0;
+}
+
+.avalanche-grid .is-flipped {
+  background: #4b3b7c;
+}
+
+.avalanche-grid .is-one.is-flipped {
+  background: var(--violet);
+}
+
+.avalanche-hash {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.avalanche-count {
+  margin-top: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.avalanche-count strong {
+  color: var(--violet);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .avalanche-grid {
+    gap: 2px;
+  }
+}

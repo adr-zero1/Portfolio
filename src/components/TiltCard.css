@@ -1,0 +1,40 @@
+.tilt {
+  height: 100%;
+  perspective: 1100px;
+}
+
+.tilt-card {
+  --glow: transparent;
+  --card-pad: clamp(1.25rem, 2.6vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--card-pad);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(26rem at var(--light-x, 50%) var(--light-y, 0%), var(--glow), transparent)
+      padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    radial-gradient(
+        22rem at var(--light-x, 50%) var(--light-y, 0%),
+        var(--edge, transparent),
+        transparent
+      )
+      border-box,
+    linear-gradient(var(--border), var(--border)) border-box;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease);
+}
+
+@media (hover: hover) {
+  .tilt:hover .tilt-card {
+    --glow: #4d74ff14;
+    --edge: #8c97ff;
+  }
+
+  .tilt:hover .art {
+    transform: translateZ(28px);
+  }
+}
